@@ -150,7 +150,7 @@
       <h2>Invoice by invoice</h2>
       <div class="seg" id="tabs"></div>
       <p class="hintline" id="cat-note"></p>
-      <div class="tablewrap">
+      <div tabindex="0" class="tablewrap">
         <table class="breakdown" id="cat-table">
           <thead><tr id="cat-head"></tr></thead>
           <tbody id="cat-body"></tbody>
@@ -165,7 +165,7 @@
       <h2>Message to send each supplier</h2>
       <p class="hintline">The tool writes the message. You send it yourself, from your own email or messaging app &mdash; nothing is sent from here.</p>
       <div class="seg" id="sup-tabs"></div>
-      <pre class="msg" id="msg"></pre>
+      <pre tabindex="0" class="msg" id="msg"></pre>
       <div class="btnrow">
         <button class="btn ghost" id="copy" type="button">Copy this message</button>
         <a class="btn ghost" id="dl-msg" href="#" download>Download as text</a>
@@ -176,7 +176,7 @@
 
     <section class="card" id="saved" hidden>
       <h2>Earlier checks on this computer</h2>
-      <div class="tablewrap">
+      <div tabindex="0" class="tablewrap">
         <table class="breakdown">
           <thead>
             <tr><th>When</th><th>Files</th><th class="num">At risk</th><th></th></tr>
@@ -220,5 +220,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

@@ -68,7 +68,7 @@
 
       <h2>Install &amp; run</h2>
       <p>It is one Go program with no dependencies beyond the standard library, so there is nothing to install and nothing to configure.</p>
-      <pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/gstr2b-itc-reconciler.git
+      <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/gstr2b-itc-reconciler.git
 cd gstr2b-itc-reconciler
 
 # build a single binary
@@ -78,9 +78,9 @@ go build -o gstr2b-itc-reconciler .
 # or just run it
 go run .</code></pre>
       <p>Then open <code>http://127.0.0.1:8080/</code> in a browser. Two flags change the defaults:</p>
-      <pre><code>./gstr2b-itc-reconciler -addr 127.0.0.1:9000 -data ~/gst/reconciler-data.json</code></pre>
+      <pre tabindex="0"><code>./gstr2b-itc-reconciler -addr 127.0.0.1:9000 -data ~/gst/reconciler-data.json</code></pre>
       <p>Download the GSTR-2B <strong>JSON</strong> for the period from the GST portal (Returns dashboard &rarr; GSTR-2B &rarr; download), and export your purchase register as a <strong>CSV</strong>. The headings are read flexibly &mdash; the usual spellings used by spreadsheets and accounting packages are understood, title rows above the headings are skipped, and a total row at the foot is ignored. A register like this works:</p>
-      <pre><code>Supplier GSTIN,Supplier name,Invoice no,Invoice date,Taxable value,IGST,CGST,SGST,Cess
+      <pre tabindex="0"><code>Supplier GSTIN,Supplier name,Invoice no,Invoice date,Taxable value,IGST,CGST,SGST,Cess
 27AAPFU0939F1ZV,Sundar Metals,INV/001/25-26,15-07-2025,100000.00,18000.00,0,0,0
 29AABCU9603R1ZM,Nandi Hardware,NH-0045,02-08-2025,20000.00,0,1800.00,1800.00,0</code></pre>
       <p>A supplier GSTIN, an invoice number and an invoice date are needed on every row, because an invoice cannot be matched without all three. Every other figure may be blank and counts as zero.</p>
