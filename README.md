@@ -4,13 +4,15 @@ A single-binary tool that matches the GST portal's **GSTR-2B** against your own 
 
 It serves a small web interface on `127.0.0.1`, keeps its data in one JSON file on the same machine, and makes no network calls of any kind. Nothing is uploaded, and nothing is sent to any supplier.
 
+Part of [Open MSME](https://sreenivas-sadhu-prabhakara.github.io/openmsme/), open-source tools for micro and small businesses in India and the Philippines.
+
 ## What it does
 
 Give it the GSTR-2B **JSON** downloaded from the portal and a **CSV** of your purchase register. Every invoice lands in exactly one of five categories:
 
 | Category | Meaning |
 | --- | --- |
-| **In books, not in GSTR-2B** | The credit at risk — your supplier has not reported the invoice |
+| **In books, not in GSTR-2B** | The credit at risk — your supplier has not reported the invoice, or reported it late, or **you** marked it Pending or Rejected in the Invoice Management System (IMS). Check IMS before you chase the supplier. |
 | **In GSTR-2B, not in books** | A purchase you have not recorded, or one not yours |
 | **Matched, values differ** | Same invoice, different figures, broken down head by head |
 | **Duplicate in books** | The same invoice entered twice, which would over-claim credit |
@@ -42,6 +44,7 @@ Small businesses in India that claim input tax credit, and the bookkeepers and a
 - **Section 16(2)(aa), CGST Act, 2017** — input tax credit on an invoice or debit note may be taken only once the supplier has furnished the document in their statement of outward supplies and the details have been *communicated to the recipient*. GSTR-2B is that communication.
 - **Rule 36(4), CGST Rules, 2017** — no credit shall be availed in respect of invoices or debit notes whose details the supplier has not furnished. The earlier provisional-credit cushion for unreported invoices no longer applies, so your claim is capped by what GSTR-2B shows.
 - **GSTR-2B** — the static, auto-drafted ITC statement the portal generates for each return period.
+- **Invoice Management System (IMS)**, from the GSTR-2B for October 2024 — an invoice you mark *Pending* in IMS does not appear in GSTR-2B at all; one you mark *Rejected* is shown only in a separate "ITC Rejected" section and its credit does not flow to GSTR-3B; an invoice with no action counts as accepted. So an invoice missing from GSTR-2B is not always the supplier's fault: the follow-up screen tells you to check your IMS dashboard first. Source: GST portal FAQ, https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm (checked 22 December 2026).
 - **Section 16(4), CGST Act, 2017** — sets the last date for taking credit on an invoice, which is why a missing invoice is worth chasing now rather than later.
 
 Hence the arithmetic: anything in your books but missing from GSTR-2B is cash at risk. Statutory provisions are cited as they stood when this was written; confirm the current position with the GST portal or a qualified practitioner.
@@ -88,6 +91,8 @@ The tool binds to `127.0.0.1`, makes no outbound network calls, has no accounts,
 ## Scope & accuracy
 
 Only the **B2B section** of GSTR-2B (`docdata.b2b`) is reconciled. Amendments, credit and debit notes, imports and ISD credit are reported as present in the file but not compared — check those by hand.
+
+Invoices you rejected in IMS are listed in GSTR-2B in a separate "ITC Rejected" section. **The layout of that section in the JSON download has not been checked.** The tool counts nothing outside `docdata.b2b` as credit, and if the file has any section whose name contains "rej" it says so on the result; but if the portal were to place rejected records inside `docdata.b2b` itself, this tool would not tell them apart. Check rejected invoices in your IMS dashboard.
 
 This tool compares two files you give it. It does not decide eligibility: a credit also depends on receipt of the goods or services, the supplier having paid the tax, the time limit for claiming, blocked credits and reversal rules. It is not tax, accounting or legal advice. Check the figures against your own invoices and confirm the law with the GST portal or a qualified practitioner before filing GSTR-3B.
 

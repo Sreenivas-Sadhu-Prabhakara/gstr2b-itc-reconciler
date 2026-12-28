@@ -301,3 +301,21 @@ func TestParseGSTR2BDoesNotPanicOnOddInput(t *testing.T) {
 		}
 	}
 }
+
+// IMS-rejected invoices sit apart from the available credit. The key name used
+// here is made up: the real JSON layout was not checked. Whatever it is called,
+// a "rej" section is named on the result and none of it is read as credit.
+func TestParseGSTR2BNamesARejectedSectionAndCountsNoneOfIt(t *testing.T) {
+	in := `{"data":{"rtnprd":"112024","docdata":{"b2b":[{"ctin":"27AAPFU0939F1ZV","inv":[{"inum":"A1","idt":"01-11-2024","val":118,"itms":[{"itm_det":{"txval":100,"iamt":18}}]}]}]},
+	"docRejdata":{"b2b":[{"ctin":"27AAPFU0939F1ZV","inv":[{"inum":"R9","idt":"02-11-2024","val":1180,"itms":[{"itm_det":{"txval":1000,"iamt":180}}]}]}]}}}`
+	got, err := ParseGSTR2B(strings.NewReader(in))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Invoices) != 1 || got.Invoices[0].InvoiceNo != "A1" {
+		t.Fatalf("only the docdata.b2b invoice is credit, got %+v", got.Invoices)
+	}
+	if !strings.Contains(strings.Join(got.Notes, " "), `"docRejdata"`) {
+		t.Errorf("notes = %v, want the rejected section named", got.Notes)
+	}
+}

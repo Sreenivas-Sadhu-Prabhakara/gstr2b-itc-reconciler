@@ -63,7 +63,7 @@ func FollowUpMessage(s SupplierFollowUp, ctx MessageContext) string {
 	} else {
 		b.WriteString("Please check whether it was reported in your GSTR-1. If it was missed, kindly include it in your next GSTR-1 so the credit reaches our GSTR-2B.")
 	}
-	b.WriteString(" If our GSTIN or an invoice number is recorded differently at your end, please tell us and we will correct our records.\n\n")
+	b.WriteString(" If you have already reported it, please do not report it again - tell us, and we will check it in our IMS dashboard. If our GSTIN or an invoice number is recorded differently at your end, please tell us and we will correct our records.\n\n")
 	b.WriteString("Thank you,\n")
 	if n := strings.TrimSpace(ctx.BusinessName); n != "" {
 		b.WriteString(n + "\n")
@@ -74,13 +74,20 @@ func FollowUpMessage(s SupplierFollowUp, ctx MessageContext) string {
 	return b.String()
 }
 
+// IMSCheckFirst is shown to the user before any supplier message: since the
+// Invoice Management System applies (GSTR-2B for October 2024 onwards), an
+// invoice missing from GSTR-2B may be one the user marked Pending or Rejected.
+// Source: https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm
+const IMSCheckFirst = "Before you send any of these: look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. Since the GSTR-2B for October 2024 an invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B; do not ask the supplier to report it again."
+
 // AllFollowUpMessages joins one message per supplier, largest amount first, for
 // a single download.
 func AllFollowUpMessages(res Result, ctx MessageContext) string {
 	if len(res.Suppliers) == 0 {
 		return "Every invoice in the purchase register appears in GSTR-2B. There is nothing to follow up.\n"
 	}
-	parts := make([]string, 0, len(res.Suppliers))
+	parts := make([]string, 0, len(res.Suppliers)+1)
+	parts = append(parts, "NOTE FOR YOU, NOT FOR THE SUPPLIER: "+IMSCheckFirst+"\n")
 	for _, s := range res.Suppliers {
 		parts = append(parts, FollowUpMessage(s, ctx))
 	}

@@ -8,7 +8,7 @@
 <meta name="description" content="Free single-binary tool for Indian small businesses: match the GST portal's GSTR-2B against your purchase register, invoice by invoice, and see which invoices are missing and how much input tax credit is at risk.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="GSTR-2B vs purchase register reconciler for input tax credit">
-<meta property="og:description" content="Match GSTR-2B against your own purchase register, invoice by invoice, and see exactly which invoices your suppliers have not reported and what that costs you.">
+<meta property="og:description" content="Match GSTR-2B against your own purchase register, invoice by invoice, and see which invoices are missing from it, whether unreported by the supplier or held as Pending or Rejected in your own IMS dashboard, and what that costs you.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -49,7 +49,7 @@
       <p>Every month the GST portal draws up <strong>GSTR-2B</strong> for you: a statement of the input tax credit available on the purchases your suppliers have reported. Your purchase register is the other half of the picture &mdash; what you actually bought and recorded. Where the two disagree, money is at stake, and the disagreement is invisible until somebody compares them line by line.</p>
       <p>This tool does that comparison. Give it the GSTR-2B JSON you downloaded from the portal and a CSV of your purchase register, and it sorts every invoice into one of five buckets:</p>
       <ul>
-        <li><strong>In books, not in GSTR-2B</strong> &mdash; the credit at risk. Your supplier has not reported the invoice, so you cannot claim the tax on it.</li>
+        <li><strong>In books, not in GSTR-2B</strong> &mdash; the credit at risk. Either your supplier has not reported the invoice (or reported it after the cut-off), or you marked it <em>Pending</em> or <em>Rejected</em> in the Invoice Management System (IMS) &mdash; since the GSTR-2B for October 2024 a Pending invoice is left out of GSTR-2B and a Rejected one gives no credit. Either way you cannot claim the tax on it yet. Check IMS before you chase the supplier.</li>
         <li><strong>In GSTR-2B, not in books</strong> &mdash; a purchase you have not recorded, or an invoice reported against your GSTIN that is not yours.</li>
         <li><strong>Matched, values differ</strong> &mdash; the same invoice on both sides with different figures, broken down head by head.</li>
         <li><strong>Duplicated in books</strong> &mdash; the same invoice entered twice, which would over-claim the credit.</li>
@@ -121,7 +121,7 @@ go run .</code></pre>
         </div>
         <div class="feat">
           <h3>Follow-up message, written for you</h3>
-          <p>A plain-text message per supplier listing their missing invoices and the credit involved. You copy it and send it yourself &mdash; the tool cannot send anything.</p>
+          <p>A plain-text message per supplier listing their missing invoices and the credit involved. You copy it and send it yourself &mdash; the tool cannot send anything. Before you do, it reminds you to look for those invoices in your IMS dashboard: one you marked Pending or Rejected needs your action there, not the supplier's.</p>
         </div>
       </div>
 
@@ -131,6 +131,7 @@ go run .</code></pre>
           <li><strong>Comparison tolerance: &#8377;1.00 per tax head</strong>, by default, to absorb line-level rounding. It is a single named constant in the code and can be changed for each run &mdash; set it to zero to demand the exact paisa.</li>
           <li><strong>Financial year: 1 April to 31 March</strong>, held in one named constant and used to decide which year an invoice date falls in.</li>
           <li><strong>GSTIN: 15 characters</strong> &mdash; two digits of state code, the ten-character PAN, an entity character, the letter Z and a check character. Only this shape is checked, not the check character; a register row whose GSTIN does not fit the shape is flagged for you to look at, never dropped.</li>
+          <li><strong>IMS-rejected invoices</strong> are listed in a separate &ldquo;ITC Rejected&rdquo; section of GSTR-2B. The layout of that section in the JSON download has not been checked: nothing outside the B2B section is counted as credit, and a section whose name contains &ldquo;rej&rdquo; is reported on the result. Check rejected invoices in your IMS dashboard.</li>
           <li>Only the <strong>B2B section</strong> of GSTR-2B is reconciled. Amendments, credit and debit notes, imports and ISD credit are reported as present in the file but are not compared &mdash; check those by hand.</li>
           <li>All amounts are held in whole paise, so totals are exact and never drift.</li>
           <li>Where the same invoice appears twice in your register, the first copy is compared and the rest are listed as duplicates, so no invoice is counted twice.</li>

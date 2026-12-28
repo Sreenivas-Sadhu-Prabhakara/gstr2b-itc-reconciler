@@ -31,7 +31,7 @@
     <div class="wrap">
       <div class="eyebrow">MSME finance · India</div>
       <h1>GSTR-2B reconciler that finds the input tax credit you are about to lose</h1>
-      <p class="lede">Match the GST portal's GSTR-2B against your own purchase register, invoice by invoice, and see which invoices your suppliers have not reported — and what that costs you.</p>
+      <p class="lede">Match the GST portal's GSTR-2B against your own purchase register, invoice by invoice, and see which invoices are missing from it — not reported by your supplier, or held as Pending or Rejected in your own IMS dashboard — and what that costs you.</p>
       <div class="who">
         <span class="pill">Small businesses and their bookkeepers claiming ITC</span>
         <span class="pill reg">CGST s.16(2)(aa) · Rule 36(4) · GSTR-2B</span>
@@ -164,6 +164,7 @@
     <section class="card" id="followup" hidden>
       <h2>Message to send each supplier</h2>
       <p class="hintline">The tool writes the message. You send it yourself, from your own email or messaging app &mdash; nothing is sent from here.</p>
+      <p class="hintline" id="ims-first"><strong>Check IMS first.</strong> Look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. Since the GSTR-2B for October 2024 an invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B; do not ask the supplier to report it again.</p>
       <div class="seg" id="sup-tabs"></div>
       <pre tabindex="0" class="msg" id="msg"></pre>
       <div class="btnrow">

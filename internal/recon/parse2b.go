@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"sort"
 	"strings"
 	"time"
 )
@@ -215,6 +216,24 @@ func ParseGSTR2B(r io.Reader) (TwoBFile, error) {
 				out.Notes = append(out.Notes, fmt.Sprintf("This GSTR-2B also lists %s under %s, which this tool does not reconcile — check those by hand.", plural(n, "entry", "entries"), section.label))
 			}
 		}
+	}
+
+	// IMS-rejected invoices are listed in GSTR-2B apart from the available
+	// credit. Their JSON layout was not checked, so any section whose name
+	// says "rej" is named on the result rather than read; none of it is credit.
+	var rejected []string
+	seen := map[string]bool{}
+	for _, m := range []map[string]json.RawMessage{top, body, doc} {
+		for k := range m {
+			if strings.Contains(strings.ToLower(k), "rej") && !seen[k] {
+				seen[k] = true
+				rejected = append(rejected, k)
+			}
+		}
+	}
+	sort.Strings(rejected) // map order is random; keep the notes stable
+	for _, k := range rejected {
+		out.Notes = append(out.Notes, fmt.Sprintf("This file has a section named %q, which looks like invoices you rejected in IMS. This tool does not read it and counts none of it as credit — check rejected invoices in your IMS dashboard.", k))
 	}
 
 	b2bRaw, ok := pick(doc, "b2b")

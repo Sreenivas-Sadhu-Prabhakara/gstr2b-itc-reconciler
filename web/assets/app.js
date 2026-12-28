@@ -5,7 +5,6 @@
 
   /* ---------------------------------------------------------- small helpers */
 
-  var root = document.documentElement;
   function $(id) { return document.getElementById(id); }
 
   var inr = new Intl.NumberFormat("en-IN", {
@@ -40,29 +39,8 @@
     return n + " " + (n === 1 ? one : many);
   }
 
-  /* ----------------------------------------------------------- theme toggle */
-
-  function currentTheme() {
-    var t = root.getAttribute("data-theme");
-    if (t) { return t; }
-    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-  }
-  var themer = document.querySelector("[data-themer]");
-  function paintThemer() {
-    if (!themer) { return; }
-    var dark = currentTheme() === "dark";
-    themer.textContent = dark ? "☀ Light" : "☾ Dark";
-    themer.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  }
-  if (themer) {
-    paintThemer();
-    themer.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("omsme-theme", next); } catch (e) { /* storage may be blocked */ }
-      paintThemer();
-    });
-  }
+  /* The Theme button is run by the shared assets/ui.js; a second handler here
+     would toggle it twice per click and leave it unchanged. */
 
   /* --------------------------------------------------------------- the API */
 
@@ -84,7 +62,7 @@
 
   var CATEGORIES = [
     { id: "in-books-not-in-2b", label: "In books, not in 2B", field: "inBooksNotIn2B", kind: "atrisk",
-      note: "Input tax credit can only be claimed on an invoice that appears in GSTR-2B. These are the invoices to chase." },
+      note: "Input tax credit can only be claimed on an invoice that appears in GSTR-2B. Either the supplier has not reported these, or you marked them Pending or Rejected in IMS: check your IMS dashboard first, then chase the supplier for the rest." },
     { id: "in-2b-not-in-books", label: "In 2B, not in books", field: "in2BNotInBooks", kind: "twob",
       note: "Your supplier has reported these against your GSTIN but your register has no such entry. Either the purchase is unrecorded, or it is not yours." },
     { id: "value-mismatch", label: "Values differ", field: "matchedWithValueMismatch", kind: "mismatch",

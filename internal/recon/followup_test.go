@@ -125,6 +125,15 @@ func TestAllFollowUpMessages(t *testing.T) {
 	if strings.Index(all, "27AAPFU0939F1ZV") > strings.Index(all, "29AABCU9603R1ZM") {
 		t.Error("the supplier with more at risk should come first")
 	}
+	// Since IMS, a missing invoice may be one the user marked Pending or
+	// Rejected: the file opens with that check, addressed to the user, and no
+	// message asks the supplier to report an invoice twice.
+	if !strings.HasPrefix(all, "NOTE FOR YOU, NOT FOR THE SUPPLIER:") || !strings.Contains(all, "IMS dashboard") || strings.Index(all, "IMS dashboard") > strings.Index(all, "Subject:") {
+		t.Errorf("the IMS check must come before the first message:\n%s", all)
+	}
+	if strings.Count(all, "please do not report it again") != 2 {
+		t.Error("each supplier message must say not to report an already-reported invoice again")
+	}
 }
 
 func TestAllFollowUpMessagesWhenNothingIsMissing(t *testing.T) {
