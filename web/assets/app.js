@@ -62,7 +62,7 @@
 
   var CATEGORIES = [
     { id: "in-books-not-in-2b", label: "In books, not in 2B", field: "inBooksNotIn2B", kind: "atrisk",
-      note: "Input tax credit can only be claimed on an invoice that appears in GSTR-2B. Either the supplier has not reported these, or you marked them Pending or Rejected in IMS: check your IMS dashboard first, then chase the supplier for the rest." },
+      note: "Input tax credit can only be claimed on an invoice that appears in GSTR-2B. Either the supplier has not reported these, or, for a GSTR-2B for October 2024 or later, you marked them Pending or Rejected in IMS: check your IMS dashboard first, then chase the supplier for the rest." },
     { id: "in-2b-not-in-books", label: "In 2B, not in books", field: "in2BNotInBooks", kind: "twob",
       note: "Your supplier has reported these against your GSTIN but your register has no such entry. Either the purchase is unrecorded, or it is not yours." },
     { id: "value-mismatch", label: "Values differ", field: "matchedWithValueMismatch", kind: "mismatch",

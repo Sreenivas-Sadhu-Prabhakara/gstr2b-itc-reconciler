@@ -164,7 +164,7 @@
     <section class="card" id="followup" hidden>
       <h2>Message to send each supplier</h2>
       <p class="hintline">The tool writes the message. You send it yourself, from your own email or messaging app &mdash; nothing is sent from here.</p>
-      <p class="hintline" id="ims-first"><strong>Check IMS first.</strong> Look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. Since the GSTR-2B for October 2024 an invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B; do not ask the supplier to report it again.</p>
+      <p class="hintline" id="ims-first"><strong>Check IMS first.</strong> Before you send any of these, if this GSTR-2B is for October 2024 or later: look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. An invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B, and do not ask the supplier to report it again. The exception: an invoice you rejected for a month whose GSTR-3B is already filed can no longer be changed in IMS, so the supplier has to report it again with the same details, in GSTR-1A or a later GSTR-1 or IFF.</p>
       <div class="seg" id="sup-tabs"></div>
       <pre tabindex="0" class="msg" id="msg"></pre>
       <div class="btnrow">
@@ -194,7 +194,7 @@
       <p>Invoice numbers are compared after being reduced to a common form, because the supplier's spelling and yours are rarely identical. The number is upper-cased, spaces and the separators <code>/ - \ .</code> are removed, and the leading zeros of each run of digits are dropped &mdash; so <code>inv-001/23</code>, <code>INV1/23</code> and <code>Inv 001 / 23</code> are all read as the same number.</p>
       <p>The financial year is part of the key because invoice numbering restarts every 1 April: <code>INV-1</code> of 2025-26 is a different document from <code>INV-1</code> of 2024-25. The Indian financial year runs 1 April to 31 March, so an invoice dated 31 March 2026 belongs to 2025-26 and one dated 1 April 2026 to 2026-27.</p>
       <p>For invoices found on both sides, the taxable value and each of IGST, CGST, SGST and cess are compared separately. A head that differs by more than the tolerance is reported as a value mismatch, with the difference for each head.</p>
-      <p><strong>Anything in your books but not in GSTR-2B is the number that matters.</strong> Input tax credit can only be taken on an invoice that appears in GSTR-2B, so the tax on those invoices is cash you cannot claim yet. They are totalled as the ITC at risk and grouped by supplier, largest amount first, so you know whom to chase.</p>
+      <p><strong>Anything in your books but not in GSTR-2B is the number that matters.</strong> Input tax credit can only be taken on an invoice that appears in GSTR-2B, so the tax on those invoices is cash you cannot claim yet. They are totalled as the ITC at risk and grouped by supplier, largest amount first, so you know whom to chase &mdash; once you have checked your IMS dashboard for any you marked Pending or Rejected (GSTR-2B for October 2024 or later).</p>
 
       <details class="assumptions">
         <summary>What is compared, and what is not</summary>

@@ -12,7 +12,7 @@ Give it the GSTR-2B **JSON** downloaded from the portal and a **CSV** of your pu
 
 | Category | Meaning |
 | --- | --- |
-| **In books, not in GSTR-2B** | The credit at risk — your supplier has not reported the invoice, or reported it late, or **you** marked it Pending or Rejected in the Invoice Management System (IMS). Check IMS before you chase the supplier. |
+| **In books, not in GSTR-2B** | The credit at risk — your supplier has not reported the invoice, or reported it late, or **you** marked it Pending or Rejected in the Invoice Management System (IMS), for a GSTR-2B for October 2024 or later. Check IMS before you chase the supplier. |
 | **In GSTR-2B, not in books** | A purchase you have not recorded, or one not yours |
 | **Matched, values differ** | Same invoice, different figures, broken down head by head |
 | **Duplicate in books** | The same invoice entered twice, which would over-claim credit |
@@ -44,7 +44,7 @@ Small businesses in India that claim input tax credit, and the bookkeepers and a
 - **Section 16(2)(aa), CGST Act, 2017** — input tax credit on an invoice or debit note may be taken only once the supplier has furnished the document in their statement of outward supplies and the details have been *communicated to the recipient*. GSTR-2B is that communication.
 - **Rule 36(4), CGST Rules, 2017** — no credit shall be availed in respect of invoices or debit notes whose details the supplier has not furnished. The earlier provisional-credit cushion for unreported invoices no longer applies, so your claim is capped by what GSTR-2B shows.
 - **GSTR-2B** — the static, auto-drafted ITC statement the portal generates for each return period.
-- **Invoice Management System (IMS)**, from the GSTR-2B for October 2024 — an invoice you mark *Pending* in IMS does not appear in GSTR-2B at all; one you mark *Rejected* is shown only in a separate "ITC Rejected" section and its credit does not flow to GSTR-3B; an invoice with no action counts as accepted. So an invoice missing from GSTR-2B is not always the supplier's fault: the follow-up screen tells you to check your IMS dashboard first. Source: GST portal FAQ, https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm (checked 22 December 2026).
+- **Invoice Management System (IMS)**, from the GSTR-2B for October 2024 — an invoice you mark *Pending* in IMS does not appear in GSTR-2B at all; one you mark *Rejected* is shown only in a separate "ITC Rejected" section and its credit does not flow to GSTR-3B; an invoice with no action counts as accepted. Until GSTR-3B for the month is filed you can change a Rejected invoice to accepted and recompute GSTR-2B; after that IMS is frozen and the supplier has to report it again with the same details, in GSTR-1A or a later GSTR-1 or IFF. So an invoice missing from GSTR-2B is not always the supplier's fault: the follow-up screen tells you to check your IMS dashboard first. Source: GST portal FAQ, https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm (checked 22 December 2026).
 - **Section 16(4), CGST Act, 2017** — sets the last date for taking credit on an invoice, which is why a missing invoice is worth chasing now rather than later.
 
 Hence the arithmetic: anything in your books but missing from GSTR-2B is cash at risk. Statutory provisions are cited as they stood when this was written; confirm the current position with the GST portal or a qualified practitioner.

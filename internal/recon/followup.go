@@ -77,8 +77,11 @@ func FollowUpMessage(s SupplierFollowUp, ctx MessageContext) string {
 // IMSCheckFirst is shown to the user before any supplier message: since the
 // Invoice Management System applies (GSTR-2B for October 2024 onwards), an
 // invoice missing from GSTR-2B may be one the user marked Pending or Rejected.
+// Once GSTR-3B is filed IMS actions are frozen, so a Rejected invoice then needs
+// the supplier to report it again (FAQ: "amend/add ... in GSTR-1A or in
+// subsequent GSTR 1/ IFF with same detail").
 // Source: https://tutorial.gst.gov.in/userguide/returns/FAQ_IMS_Dashboard.htm
-const IMSCheckFirst = "Before you send any of these: look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. Since the GSTR-2B for October 2024 an invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B; do not ask the supplier to report it again."
+const IMSCheckFirst = "Before you send any of these, if this GSTR-2B is for October 2024 or later: look for each invoice in your IMS dashboard on the GST portal, under Pending and Rejected. An invoice you marked Pending is left out of GSTR-2B, and one you marked Rejected gives no credit, although the supplier did report it. If it is there, accept it in IMS and recompute GSTR-2B, and do not ask the supplier to report it again. The exception: an invoice you rejected for a month whose GSTR-3B is already filed can no longer be changed in IMS, so the supplier has to report it again with the same details, in GSTR-1A or a later GSTR-1 or IFF."
 
 // AllFollowUpMessages joins one message per supplier, largest amount first, for
 // a single download.

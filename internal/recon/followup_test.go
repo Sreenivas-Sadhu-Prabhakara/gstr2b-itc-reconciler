@@ -1,6 +1,7 @@
 package recon
 
 import (
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -143,5 +144,31 @@ func TestAllFollowUpMessagesWhenNothingIsMissing(t *testing.T) {
 	}
 	if strings.Contains(got, "Subject:") {
 		t.Error("there should be no message to send")
+	}
+}
+
+// The IMS check applies only to a GSTR-2B for October 2024 or later, and a
+// Rejected invoice whose GSTR-3B is filed can no longer be changed in IMS, so
+// the supplier must report it again (GST portal IMS FAQ). The page and the
+// category note carry the same wording as the download.
+func TestIMSNoteStatesWhenItAppliesAndTheRejectedException(t *testing.T) {
+	for _, want := range []string{"October 2024 or later", "already filed", "GSTR-1A"} {
+		if !strings.Contains(IMSCheckFirst, want) {
+			t.Errorf("IMSCheckFirst lacks %q: %s", want, IMSCheckFirst)
+		}
+	}
+	page, err := os.ReadFile("../../web/index.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(page), IMSCheckFirst) {
+		t.Error("web/index.html must show the same IMS note as the download")
+	}
+	js, err := os.ReadFile("../../web/assets/app.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(js), "for a GSTR-2B for October 2024 or later") {
+		t.Error("the at-risk category note must say IMS applies from the October 2024 GSTR-2B")
 	}
 }
