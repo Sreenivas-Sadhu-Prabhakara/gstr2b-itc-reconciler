@@ -201,6 +201,7 @@
         <ul>
           <li>The <strong>B2B section</strong> of GSTR-2B (<code>docdata.b2b</code>) is reconciled. Amendments, credit and debit notes, imports and ISD credit are reported as present but <strong>not</strong> reconciled &mdash; check those by hand.</li>
           <li>The comparison tolerance is <strong>&#8377;1.00 per tax head</strong> by default, to absorb line-level rounding. Set it to zero to demand the exact paisa.</li>
+          <li>Invoices you rejected in IMS are listed in a separate &ldquo;ITC Rejected&rdquo; section of GSTR-2B. The layout of that section in the JSON download <strong>has not been checked</strong>: nothing outside <code>docdata.b2b</code> is counted as credit, and a section whose name contains &ldquo;rej&rdquo; is reported on the result, but rejected records placed inside <code>docdata.b2b</code> itself would be counted. Check rejected invoices in your IMS dashboard.</li>
           <li>All amounts are held in whole paise, so the totals are exact.</li>
           <li>A missing figure in either file counts as zero. A missing supplier GSTIN, invoice number or invoice date is reported as an error, because an invoice cannot be matched without all three.</li>
           <li>Supplier GSTINs in the purchase register are checked for the standard 15-character shape only, not for the check character.</li>

@@ -172,3 +172,16 @@ func TestIMSNoteStatesWhenItAppliesAndTheRejectedException(t *testing.T) {
 		t.Error("the at-risk category note must say IMS applies from the October 2024 GSTR-2B")
 	}
 }
+
+// The app screen, not only the README, must say the layout of IMS-rejected
+// records in the JSON was not checked, since such records inside docdata.b2b
+// would be counted as credit.
+func TestPageStatesRejectedLayoutUnchecked(t *testing.T) {
+	page, err := os.ReadFile("../../web/index.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(page), "has not been checked") || !strings.Contains(string(page), "ITC Rejected") {
+		t.Error("web/index.html must state that the ITC Rejected layout has not been checked")
+	}
+}
